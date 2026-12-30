@@ -1,0 +1,90 @@
+[
+ {
+  "base": [
+   "rubert-ce_sentence",
+   "argmax"
+  ],
+  "other": [
+   "rubert-ce_sentence",
+   "median"
+  ],
+  "mae": [
+   -0.001,
+   0.001
+  ],
+  "far_errors_pct": [
+   -0.191,
+   -0.041
+  ],
+  "strict_f1_macro": [
+   -0.124,
+   -0.0
+  ]
+ },
+ {
+  "base": [
+   "rubert-ce_sentence",
+   "argmax"
+  ],
+  "other": [
+   "rubert-corn_sentence",
+   "median"
+  ],
+  "mae": [
+   -0.002,
+   0.018
+  ],
+  "far_errors_pct": [
+   -1.557,
+   -0.655
+  ],
+  "strict_f1_macro": [
+   -3.795,
+   -1.268
+  ]
+ },
+ {
+  "base": [
+   "rubert-ce_sentence",
+   "argmax"
+  ],
+  "other": [
+   "rubert-mse_sentence",
+   "round"
+  ],
+  "mae": [
+   0.029,
+   0.053
+  ],
+  "far_errors_pct": [
+   -2.937,
+   -1.978
+  ],
+  "strict_f1_macro": [
+   -7.44,
+   -4.682
+  ]
+ },
+ {
+  "base": [
+   "rubert-ce_sentence",
+   "argmax"
+  ],
+  "other": [
+   "tfidf_sentence",
+   "argmax"
+  ],
+  "mae": [
+   0.111,
+   0.148
+  ],
+  "far_errors_pct": [
+   4.463,
+   6.114
+  ],
+  "strict_f1_macro": [
+   -8.788,
+   -5.264
+  ]
+ }
+]
