@@ -73,6 +73,16 @@ if __name__ == "__main__":
     errors.to_csv(RES / "error_counts.csv")
     print(errors)
 
+    # грубые ошибки (на 2 уровня и больше): по уровням и по разбиениям; ce_median: кросс-энтропия с правилом выбора CORN
+    keys = {"ce": ce, "ce_median": ("rubert-ce_sentence", "median"), "corn": corn, "mse": mse}
+    far = {name: np.abs(preds[k][0] - preds[k][1]) >= 2 for name, k in keys.items()}
+    y, _, fold = preds[ce]
+    far_level = pd.DataFrame({n: [int(v[y == c].sum()) for c in range(6)] + [int(v.sum())] for n, v in far.items()}, index=LEVELS + ["всего"])
+    far_fold = pd.DataFrame({n: [100 * v[fold == k].mean() for k in range(5)] for n, v in far.items()})
+    far_level.to_csv(RES / "far_errors_by_level.csv")
+    far_fold.to_csv(RES / "far_errors_by_fold.csv", float_format="%.2f")
+    print(far_level, far_fold.round(2), sep="\n")
+
     control = ("rubert-ce-bs4_sentence", "argmax")
     if control in preds:  # батч 4, как в статье, против батча 16 на тех же частях
         for name, key in [("batch 16", ce), ("batch 4", control)]:
